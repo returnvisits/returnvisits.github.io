@@ -104,6 +104,9 @@
     .brand img { width:35px; height:35px; }
     .nav-back { font-size:14px; color: var(--p500); text-decoration:none; font-weight:500; }
     .nav-back:hover { text-decoration:underline; }
+    /* The not-found block is hidden by default; `main { display:flex }` below
+       would override the [hidden] attribute, so make hidden win (FSC 2026-12-08). */
+    [hidden] { display: none !important; }
     main {
       flex:1; display:flex; align-items:center; justify-content:center;
       padding: clamp(24px, 6vw, 64px) 20px;
