@@ -40,6 +40,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://returnvisits.org/terms/</loc>
+    <lastmod>2026-07-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://returnvisits.org/delete-account/</loc>
     <lastmod>2026-07-09</lastmod>
     <changefreq>yearly</changefreq>
