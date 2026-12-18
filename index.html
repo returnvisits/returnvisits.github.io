@@ -21,6 +21,33 @@
     posthog.register({ source: 'website', site: 'returnvisits.org' })
   </script>
 
+  <!-- FSC#2669 — render the homepage in the visitor's language (es / pt-BR /
+       fr, else en). Same picker as /shared/ and 404.html (FSC#1114): the
+       browser's own language list wins, then the ?l= hint, else English.
+       Runs before first paint so <html lang> is right from the start; the
+       English markup below is what a JS-less client sees. -->
+  <script>
+    /* RV-LANG-PICK-START */
+    function rvPickLang(languages, search) {
+      var SUPPORTED = { es: true, pt: true, fr: true };
+      var list = languages || [];
+      for (var i = 0; i < list.length; i++) {
+        var base = String(list[i] || "").toLowerCase().split(/[-_]/)[0];
+        if (SUPPORTED[base]) return base;
+      }
+      var m = /[?&]l=([a-z]{2,3})(?:[-_][a-z0-9]+)*(?:&|#|$)/i.exec(search || "");
+      if (m && SUPPORTED[m[1].toLowerCase()]) return m[1].toLowerCase();
+      return "en";
+    }
+    /* RV-LANG-PICK-END */
+    window.__rvLang = rvPickLang(
+      (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language],
+      location.search
+    );
+    document.documentElement.lang = ({ es: "es", pt: "pt-BR", fr: "fr" })[window.__rvLang] || "en";
+    document.documentElement.setAttribute("data-lang", window.__rvLang);
+  </script>
+
   <title>Field Service Companion — Return Visit App for the Ministry</title>
   <meta name="description" content="A privacy-first return visit app for Jehovah's Witnesses to remember the people they meet and continue meaningful conversations. Free on iOS and Android.">
   <meta name="theme-color" content="#2E6B9C">
@@ -108,6 +135,9 @@
   <meta property="og:title" content="Return Visits – Field Service · Continue the conversation">
   <meta property="og:site_name" content="Field Service Companion">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_419">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:description" content="An easy to use, helpful app so you can fully accomplish your ministry. Remember the people you meet and the conversations to continue.">
   <meta property="og:image" content="https://returnvisits.org/og-image.png">
   <meta property="og:url" content="https://returnvisits.org/">
@@ -346,16 +376,16 @@
 
   <!-- ── Nav ── -->
   <nav class="nav">
-    <a class="brand" href="#top" aria-label="Field Service Companion home">
+    <a class="brand" href="#top" aria-label="Field Service Companion home" data-i18n-aria="nav_brand_aria">
       <img src="assets/branding/return_visits_mark.svg" alt="" width="35" height="35">
       <span class="brand-name-full">Field Service Companion</span>
       <span class="brand-name-short">FSC</span>
     </a>
     <div class="nav-links">
-      <a class="nav-link" href="#features">Features</a>
-      <a class="nav-link" href="/privacy/">Privacy</a>
-      <a class="nav-link" href="/support/">Support</a>
-      <a class="pill-btn" href="/get/">Get the app</a>
+      <a class="nav-link" href="#features" data-i18n="nav_features">Features</a>
+      <a class="nav-link" href="/privacy/" data-i18n="nav_privacy">Privacy</a>
+      <a class="nav-link" href="/support/" data-i18n="nav_support">Support</a>
+      <a class="pill-btn" href="/get/" data-i18n="nav_get">Get the app</a>
     </div>
   </nav>
 
@@ -367,53 +397,53 @@
       <div class="hero-copy">
         <div class="eyebrow">
           <img src="assets/branding/return_visits_mark.svg" alt="">
-          The Open Door
+          <span data-i18n="hero_eyebrow">The Open Door</span>
         </div>
-        <h1 class="hero-title">Continue the <strong>conversation.</strong></h1>
-        <p class="hero-body">An easy to use, helpful app so you can fully accomplish your ministry. Remember the people you meet and the conversations to continue.</p>
+        <h1 class="hero-title"><span data-i18n="hero_title_pre">Continue the </span><strong data-i18n="hero_title_em">conversation.</strong></h1>
+        <p class="hero-body" data-i18n="hero_body">An easy to use, helpful app so you can fully accomplish your ministry. Remember the people you meet and the conversations to continue.</p>
 
         <div class="get-app">
           <div class="store-row">
-            <a class="apple-badge" href="https://apps.apple.com/app/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store">
-              <img src="assets/badges/app-store-badge.svg" alt="Download on the App Store" width="168" height="56">
+            <a class="apple-badge" href="https://apps.apple.com/app/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store" data-i18n-aria="badge_apple">
+              <img src="assets/badges/app-store-badge.svg" alt="Download on the App Store" data-i18n-alt="badge_apple" width="168" height="56">
             </a>
-            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc&amp;referrer=utm_source%3Dreturnvisits.org%26utm_medium%3Dweb%26utm_campaign%3Drtv-fp" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-              <img src="assets/badges/google-play-badge.png" alt="Get it on Google Play" height="81">
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc&amp;referrer=utm_source%3Dreturnvisits.org%26utm_medium%3Dweb%26utm_campaign%3Drtv-fp" target="_blank" rel="noopener" aria-label="Get it on Google Play" data-i18n-aria="badge_play">
+              <img src="assets/badges/google-play-badge.png" alt="Get it on Google Play" data-i18n-alt="badge_play" height="81">
             </a>
           </div>
         </div>
       </div>
       <div class="hero-art">
         <div class="hero-art-glow" aria-hidden="true"></div>
-        <img src="assets/branding/return_visits_mark.svg" alt="The Open Door — Field Service Companion brand mark, an arched doorway open onto a warm kitchen interior">
+        <img src="assets/branding/return_visits_mark.svg" data-i18n-alt="hero_art_alt" alt="The Open Door — Field Service Companion brand mark, an arched doorway open onto a warm kitchen interior">
       </div>
     </div>
   </header>
 
   <!-- ── How it works ── -->
   <section class="how-it-works">
-    <div class="eyebrow-label">HOW IT WORKS</div>
-    <h2 class="section-title">Three steps to better return visits</h2>
+    <div class="eyebrow-label" data-i18n="how_eyebrow">HOW IT WORKS</div>
+    <h2 class="section-title" data-i18n="how_title">Three steps to better return visits</h2>
     <div class="steps">
       <div class="step">
         <div class="step-n">1</div>
         <div>
-          <div class="step-title">Add a contact</div>
-          <div class="step-body">Save someone you met, or import from your phone. Names are optional.</div>
+          <div class="step-title" data-i18n="step1_title">Add a contact</div>
+          <div class="step-body" data-i18n="step1_body">Save someone you met, or import from your phone. Names are optional.</div>
         </div>
       </div>
       <div class="step">
         <div class="step-n">2</div>
         <div>
-          <div class="step-title">Log the visit</div>
-          <div class="step-body">Note the outcome and what you talked about — in a few taps.</div>
+          <div class="step-title" data-i18n="step2_title">Log the visit</div>
+          <div class="step-body" data-i18n="step2_body">Note the outcome and what you talked about — in a few taps.</div>
         </div>
       </div>
       <div class="step">
         <div class="step-n">3</div>
         <div>
-          <div class="step-title">See who to return to</div>
-          <div class="step-body">Your dashboard brings the next conversation back to you.</div>
+          <div class="step-title" data-i18n="step3_title">See who to return to</div>
+          <div class="step-body" data-i18n="step3_body">Your dashboard brings the next conversation back to you.</div>
         </div>
       </div>
     </div>
@@ -424,15 +454,15 @@
     <div class="feature-row">
       <div class="feature-row-inner">
         <div class="feature-copy">
-          <div class="feature-tag">CONTINUE THE CONVERSATION</div>
-          <h2 class="feature-title">Pick up exactly where you left off</h2>
-          <p class="feature-body">Your home screen shows you the next person to see — ranked by how things are going with them, nearest to you, or longest since your last visit.</p>
+          <div class="feature-tag" data-i18n="f1_tag">CONTINUE THE CONVERSATION</div>
+          <h2 class="feature-title" data-i18n="f1_title">Pick up exactly where you left off</h2>
+          <p class="feature-body" data-i18n="f1_body">Your home screen shows you the next person to see — ranked by how things are going with them, nearest to you, or longest since your last visit.</p>
         </div>
         <div class="feature-art">
           <div class="feature-art-bg" aria-hidden="true"></div>
           <div class="phone">
             <div class="phone-screen">
-              <img src="assets/screens/dashboard.jpg" alt="Field Service Companion dashboard: &quot;Good morning&quot; above Continue the conversation, a list of contact cards each showing status, what was left with them and a short note, and a Coming Up reminder below.">
+              <img src="assets/screens/dashboard.jpg" data-i18n-alt="shot_dashboard_alt" alt="Field Service Companion dashboard: &quot;Good morning&quot; above Continue the conversation, a list of contact cards each showing status, what was left with them and a short note, and a Coming Up reminder below.">
             </div>
           </div>
         </div>
@@ -442,15 +472,15 @@
     <div class="feature-row alt flip">
       <div class="feature-row-inner">
         <div class="feature-copy">
-          <div class="feature-tag">VISIT LOGGING</div>
-          <h2 class="feature-title">One tap to remember a visit</h2>
-          <p class="feature-body">Make your notes in seconds — not-at-home, return visit, Bible study, and more. Note the literature you placed and edit the date if you logged it later.</p>
+          <div class="feature-tag" data-i18n="f2_tag">VISIT LOGGING</div>
+          <h2 class="feature-title" data-i18n="f2_title">One tap to remember a visit</h2>
+          <p class="feature-body" data-i18n="f2_body">Make your notes in seconds — not-at-home, return visit, Bible study, and more. Note the literature you placed and edit the date if you logged it later.</p>
         </div>
         <div class="feature-art">
           <div class="feature-art-bg" aria-hidden="true"></div>
           <div class="phone">
             <div class="phone-screen">
-              <img src="assets/screens/visit.jpg" alt="Log a visit screen for Maria Santos: the last visit summary, a What happened? choice (Return visit, Study, Not at home, Not interested) with Return visit selected, quick-note chips, an optional notes field, and a Save visit button.">
+              <img src="assets/screens/visit.jpg" data-i18n-alt="shot_visit_alt" alt="Log a visit screen for Maria Santos: the last visit summary, a What happened? choice (Return visit, Study, Not at home, Not interested) with Return visit selected, quick-note chips, an optional notes field, and a Save visit button.">
             </div>
           </div>
         </div>
@@ -460,15 +490,15 @@
     <div class="feature-row">
       <div class="feature-row-inner">
         <div class="feature-copy">
-          <div class="feature-tag">MAP &amp; DIRECTIONS</div>
-          <h2 class="feature-title">See your territory, hand off the drive</h2>
-          <p class="feature-body">Contacts appear on the map around your current location. One tap opens directions in your favourite maps app, or text the driver your call's address so they can drive you to it!</p>
+          <div class="feature-tag" data-i18n="f3_tag">MAP &amp; DIRECTIONS</div>
+          <h2 class="feature-title" data-i18n="f3_title">See your territory, hand off the drive</h2>
+          <p class="feature-body" data-i18n="f3_body">Contacts appear on the map around your current location. One tap opens directions in your favourite maps app, or text the driver your call's address so they can drive you to it!</p>
         </div>
         <div class="feature-art">
           <div class="feature-art-bg" aria-hidden="true"></div>
           <div class="phone">
             <div class="phone-screen">
-              <img src="assets/screens/map.jpg" alt="Map screen with contacts pinned around the current location, coloured by how long since the last visit (Recent, 2–4 weeks, 1 month+), and a center-on-me button.">
+              <img src="assets/screens/map.jpg" data-i18n-alt="shot_map_alt" alt="Map screen with contacts pinned around the current location, coloured by how long since the last visit (Recent, 2–4 weeks, 1 month+), and a center-on-me button.">
             </div>
           </div>
         </div>
@@ -478,40 +508,40 @@
 
   <!-- ── Trust strip ── -->
   <section class="trust-strip">
-    <div class="trust-eyebrow">PRIVATE BY DESIGN</div>
-    <div class="trust-body">Personal data is encrypted on your device. There is no server that can read it.</div>
+    <div class="trust-eyebrow" data-i18n="trust_eyebrow">PRIVATE BY DESIGN</div>
+    <div class="trust-body" data-i18n="trust_body">Personal data is encrypted on your device. There is no server that can read it.</div>
   </section>
 
   <!-- ── More in the app + Plus ── -->
   <section class="more" id="more">
     <div class="more-inner">
       <div class="more-head">
-        <div class="eyebrow-label">ALSO IN THE APP</div>
-        <h2 class="section-title" style="margin-bottom:0">Made for the whole month</h2>
+        <div class="eyebrow-label" data-i18n="more_eyebrow">ALSO IN THE APP</div>
+        <h2 class="section-title" style="margin-bottom:0" data-i18n="more_title">Made for the whole month</h2>
       </div>
       <div class="more-shot">
         <div class="phone">
           <div class="phone-screen">
-            <img src="assets/screens/report.jpg" alt="Report tab: a service-year chart of hours against a goal, then Prepare your report, Your time, Your categories, and How reporting works." loading="lazy">
+            <img src="assets/screens/report.jpg" data-i18n-alt="shot_report_alt" alt="Report tab: a service-year chart of hours against a goal, then Prepare your report, Your time, Your categories, and How reporting works." loading="lazy">
           </div>
         </div>
       </div>
       <div class="more-grid">
         <div class="more-card">
-          <h3>Your monthly report</h3>
-          <p>Track your time if you choose. When the month ends, your report is ready to copy and send.</p>
+          <h3 data-i18n="card1_title">Your monthly report</h3>
+          <p data-i18n="card1_body">Track your time if you choose. When the month ends, your report is ready to copy and send.</p>
         </div>
         <div class="more-card">
-          <h3>Your language</h3>
-          <p>English, Español, Português and Français.</p>
+          <h3 data-i18n="card2_title">Your language</h3>
+          <p data-i18n="card2_body">English, Español, Português and Français.</p>
         </div>
         <div class="more-card">
-          <h3>Light or dark</h3>
-          <p>Follow your phone's setting, or choose.</p>
+          <h3 data-i18n="card3_title">Light or dark</h3>
+          <p data-i18n="card3_body">Follow your phone's setting, or choose.</p>
         </div>
         <div class="more-card plus">
-          <h3>FSC Plus, if you want it</h3>
-          <p>Everything above is free. Plus adds cloud backup, no contact limit, and PDF and Word export. Cloud backups are encrypted on your device before upload, so we cannot read them.</p>
+          <h3 data-i18n="card4_title">FSC Plus, if you want it</h3>
+          <p data-i18n="card4_body">Everything above is free. Plus adds cloud backup, no contact limit, and PDF and Word export. Cloud backups are encrypted on your device before upload, so we cannot read them.</p>
         </div>
       </div>
     </div>
@@ -521,29 +551,29 @@
   <section class="faq">
     <div class="faq-inner">
       <div class="faq-head">
-        <div class="eyebrow-label">QUESTIONS</div>
-        <h2 class="section-title" style="margin-bottom:0">Frequently Asked Questions</h2>
+        <div class="eyebrow-label" data-i18n="faq_eyebrow">QUESTIONS</div>
+        <h2 class="section-title" style="margin-bottom:0" data-i18n="faq_title">Frequently Asked Questions</h2>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Does it cost anything?</div>
-        <div class="faq-a">The app is free to use. FSC Plus is an optional subscription that adds cloud backup, no contact limit, and PDF and Word export.</div>
+        <div class="faq-q" data-i18n="faq1_q">Does it cost anything?</div>
+        <div class="faq-a" data-i18n="faq1_a">The app is free to use. FSC Plus is an optional subscription that adds cloud backup, no contact limit, and PDF and Word export.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Is my data safe if I lose my phone?</div>
-        <div class="faq-a">Your data is encrypted on your device. Make a backup protected by your six-word recovery phrase so you can restore it yourself, and keep the phrase somewhere safe. With FSC Plus you can also save that backup to the cloud: it is encrypted on your device before upload, so we cannot read it.</div>
+        <div class="faq-q" data-i18n="faq2_q">Is my data safe if I lose my phone?</div>
+        <div class="faq-a" data-i18n="faq2_a">Your data is encrypted on your device. Make a backup protected by your six-word recovery phrase so you can restore it yourself, and keep the phrase somewhere safe. With FSC Plus you can also save that backup to the cloud: it is encrypted on your device before upload, so we cannot read it.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Is this an official app?</div>
-        <div class="faq-a">No. It's a personal tool made by a fellow publisher — not affiliated with, nor endorsed by, Jehovah's Witnesses.</div>
+        <div class="faq-q" data-i18n="faq3_q">Is this an official app?</div>
+        <div class="faq-a" data-i18n="faq3_a">No. It's a personal tool made by a fellow publisher — not affiliated with, nor endorsed by, Jehovah's Witnesses.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Do I need an account?</div>
-        <div class="faq-a">No. You can start without one, and your records stay on your device. Sign in with Apple or Google when you want FSC Plus or cloud backup. The app works offline; the map is the only part that needs a connection.</div>
+        <div class="faq-q" data-i18n="faq4_q">Do I need an account?</div>
+        <div class="faq-a" data-i18n="faq4_a">No. You can start without one, and your records stay on your device. Sign in with Apple or Google when you want FSC Plus or cloud backup. The app works offline; the map is the only part that needs a connection.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q">Can I bring my records from another app?</div>
-        <div class="faq-a">Yes — if you used the My Time app, Field Service Companion can import your backup file in a few minutes, entirely on your device. See our <a href="/import/my-time/">guide to switching from My Time</a>.</div>
+        <div class="faq-q" data-i18n="faq5_q">Can I bring my records from another app?</div>
+        <div class="faq-a"><span data-i18n="faq5_a_pre">Yes — if you used the My Time app, Field Service Companion can import your backup file in a few minutes, entirely on your device. See our </span><a href="/import/my-time/" data-i18n="faq5_a_link">guide to switching from My Time</a><span data-i18n="faq5_a_post">.</span></div>
       </div>
     </div>
   </section>
@@ -551,15 +581,15 @@
   <!-- ── Final CTA ── -->
   <section class="final-cta">
     <img class="mark" src="assets/branding/return_visits_mark.svg" alt="">
-    <h2>Ready to <strong>continue the conversation?</strong></h2>
-    <p>Free to use. Private by design. Yours in a couple of taps.</p>
+    <h2><span data-i18n="cta_title_pre">Ready to </span><strong data-i18n="cta_title_em">continue the conversation?</strong></h2>
+    <p data-i18n="cta_body">Free to use. Private by design. Yours in a couple of taps.</p>
     <div class="get-app centered">
       <div class="store-row">
-        <a class="apple-badge" href="https://apps.apple.com/app/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store">
-          <img src="assets/badges/app-store-badge.svg" alt="Download on the App Store" width="168" height="56">
+        <a class="apple-badge" href="https://apps.apple.com/app/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store" data-i18n-aria="badge_apple">
+          <img src="assets/badges/app-store-badge.svg" alt="Download on the App Store" data-i18n-alt="badge_apple" width="168" height="56">
         </a>
-        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc&amp;referrer=utm_source%3Dreturnvisits.org%26utm_medium%3Dweb%26utm_campaign%3Drtv-fp" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-          <img src="assets/badges/google-play-badge.png" alt="Get it on Google Play" height="81">
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc&amp;referrer=utm_source%3Dreturnvisits.org%26utm_medium%3Dweb%26utm_campaign%3Drtv-fp" target="_blank" rel="noopener" aria-label="Get it on Google Play" data-i18n-aria="badge_play">
+          <img src="assets/badges/google-play-badge.png" alt="Get it on Google Play" data-i18n-alt="badge_play" height="81">
         </a>
       </div>
     </div>
@@ -577,24 +607,261 @@
       </div>
       <div class="footer-cols">
         <div class="footer-col">
-          <div class="footer-col-title">APP</div>
-          <a href="#features">Features</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/support/">Support</a>
+          <div class="footer-col-title" data-i18n="footer_app">APP</div>
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="/privacy/" data-i18n="nav_privacy">Privacy</a>
+          <a href="/terms/" data-i18n="footer_terms">Terms</a>
+          <a href="/support/" data-i18n="nav_support">Support</a>
         </div>
         <div class="footer-col">
-          <div class="footer-col-title">CONTACT</div>
+          <div class="footer-col-title" data-i18n="footer_contact">CONTACT</div>
           <a href="https://help.returnvisits.org" target="_blank" rel="noopener">help.returnvisits.org</a>
           <a href="mailto:support@returnvisits.org">support@returnvisits.org</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-disclaimer">Field Service Companion is a personal ministry tool for individual publishers. It is an independent product — not affiliated with, endorsed by, or an official product of Jehovah's Witnesses, jw.org, or the Watch Tower Bible and Tract Society of Pennsylvania.</p>
+      <p class="footer-disclaimer" data-i18n="disclaimer">Field Service Companion is a personal ministry tool for individual publishers. It is an independent product — not affiliated with, endorsed by, or an official product of Jehovah's Witnesses, jw.org, or the Watch Tower Bible and Tract Society of Pennsylvania.</p>
       <p class="footer-copyright">© 2026 Vineyard Software LLC · returnvisits.org</p>
     </div>
   </footer>
+
+  <!-- FSC#2669 — homepage translations. Keys map to data-i18n (text),
+       data-i18n-aria / data-i18n-alt (attributes), as on /shared/. English
+       is the markup itself. The footer disclaimer strings are the locked
+       canonical translations (FSC#1041) — never paraphrase them. Register
+       per the app glossary: es tú · pt-BR você · fr vous. Screenshots and
+       store badges stay English for now; alt text is translated. -->
+  <script>
+    (function () {
+      var lang = window.__rvLang || "en";
+      if (lang === "en") return; // the markup already IS the English page
+      var T = {
+        es: {
+          nav_brand_aria: "Inicio de Field Service Companion",
+          nav_features: "Funciones",
+          nav_privacy: "Privacidad",
+          nav_support: "Soporte",
+          nav_get: "Obtén la app",
+          hero_eyebrow: "La puerta abierta",
+          hero_title_pre: "Continúa la ",
+          hero_title_em: "conversación.",
+          hero_body: "Una app útil y fácil de usar para que cumplas a fondo tu ministerio. Recuerda a las personas que conoces y las conversaciones por continuar.",
+          badge_apple: "Descárgalo en el App Store",
+          badge_play: "Disponible en Google Play",
+          hero_art_alt: "La puerta abierta: el logotipo de Field Service Companion, una puerta en arco abierta hacia el interior cálido de una cocina",
+          how_eyebrow: "CÓMO FUNCIONA",
+          how_title: "Tres pasos para mejores revisitas",
+          step1_title: "Agrega un contacto",
+          step1_body: "Guarda a alguien que conociste o importa desde tu teléfono. El nombre es opcional.",
+          step2_title: "Registra la visita",
+          step2_body: "Anota el resultado y de qué hablaron, en unos pocos toques.",
+          step3_title: "Mira a quién volver a visitar",
+          step3_body: "Tu panel te trae de vuelta la próxima conversación.",
+          f1_tag: "CONTINÚA LA CONVERSACIÓN",
+          f1_title: "Retoma cada conversación justo donde la dejaste",
+          f1_body: "Tu pantalla de inicio te muestra a quién visitar a continuación: según cómo van las cosas con cada persona, quién está más cerca de ti o quién lleva más tiempo sin una visita.",
+          shot_dashboard_alt: "Panel de Field Service Companion (en inglés): el saludo «Good morning» sobre «Continue the conversation», una lista de tarjetas de contacto que muestran el estado, lo que se le dejó a cada persona y una nota breve, y debajo un recordatorio en «Coming Up».",
+          f2_tag: "REGISTRO DE VISITAS",
+          f2_title: "Un toque para recordar una visita",
+          f2_body: "Toma tus notas en segundos: no estaba en casa, revisita, curso bíblico y más. Anota las publicaciones que dejaste y cambia la fecha si registraste la visita después.",
+          shot_visit_alt: "Pantalla para registrar una visita a Maria Santos (en inglés): el resumen de la última visita, la pregunta «What happened?» con las opciones Return visit, Study, Not at home y Not interested (Return visit seleccionada), notas rápidas, un campo de notas opcional y el botón «Save visit».",
+          f3_tag: "MAPAS Y RUTAS",
+          f3_title: "Mira tu territorio y deja el trayecto en otras manos",
+          f3_body: "Tus contactos aparecen en el mapa alrededor de tu ubicación actual. Con un toque abres las indicaciones en tu app de mapas favorita. ¡O envía por mensaje de texto la dirección de tu revisita a quien conduce para que te lleve!",
+          shot_map_alt: "Pantalla del mapa (en inglés) con contactos marcados alrededor de la ubicación actual, con colores según el tiempo desde la última visita («Recent», «2–4 weeks», «1 month+»), y un botón para centrar el mapa en tu ubicación.",
+          trust_eyebrow: "PRIVACIDAD DESDE EL DISEÑO",
+          trust_body: "Los datos personales se cifran en tu dispositivo. No hay ningún servidor que pueda leerlos.",
+          more_eyebrow: "TAMBIÉN EN LA APP",
+          more_title: "Hecha para todo el mes",
+          shot_report_alt: "Pestaña Informe (en inglés): un gráfico del año de servicio con las horas frente a una meta y, después, «Prepare your report», «Your time», «Your categories» y «How reporting works».",
+          card1_title: "Tu informe del mes",
+          card1_body: "Registra tu tiempo si quieres. Al terminar el mes, tu informe está listo para copiar y enviar.",
+          card2_title: "Tu idioma",
+          card2_body: "English, Español, Português y Français.",
+          card3_title: "Claro u oscuro",
+          card3_body: "Sigue el ajuste de tu teléfono o elige uno.",
+          card4_title: "FSC Plus, si lo quieres",
+          card4_body: "Todo lo anterior es gratis. Plus añade copia de seguridad en la nube, sin límite de contactos y exportación a PDF y Word. Las copias de seguridad en la nube se cifran en tu dispositivo antes de subirse, así que no podemos leerlas.",
+          faq_eyebrow: "PREGUNTAS",
+          faq_title: "Preguntas frecuentes",
+          faq1_q: "¿Cuesta algo?",
+          faq1_a: "La app es gratis. FSC Plus es una suscripción opcional que añade copia de seguridad en la nube, sin límite de contactos y exportación a PDF y Word.",
+          faq2_q: "¿Mis datos están a salvo si pierdo mi teléfono?",
+          faq2_a: "Tus datos se cifran en tu dispositivo. Haz una copia de seguridad protegida con tu frase de recuperación de seis palabras para poder restaurarla por tu cuenta, y guarda la frase en un lugar seguro. Con FSC Plus también puedes guardar esa copia de seguridad en la nube: se cifra en tu dispositivo antes de subirse, así que no podemos leerla.",
+          faq3_q: "¿Es una app oficial?",
+          faq3_a: "No. Es una herramienta personal creada por un publicador como tú. No está afiliada a los testigos de Jehová ni avalada por ellos.",
+          faq4_q: "¿Necesito una cuenta?",
+          faq4_a: "No. Puedes empezar sin una, y tus registros se quedan en tu dispositivo. Inicia sesión con Apple o Google cuando quieras FSC Plus o la copia de seguridad en la nube. La app funciona sin conexión; el mapa es lo único que necesita conexión.",
+          faq5_q: "¿Puedo traer mis registros de otra app?",
+          faq5_a_pre: "Sí. Si usabas la app My Time, Field Service Companion puede importar tu archivo de copia de seguridad en pocos minutos, todo en tu dispositivo. Consulta nuestra ",
+          faq5_a_link: "guía para pasarte de My Time",
+          faq5_a_post: ".",
+          cta_title_pre: "¿Todo listo para ",
+          cta_title_em: "continuar la conversación?",
+          cta_body: "Gratis. Privada desde el diseño. Tuya en un par de toques.",
+          footer_app: "APP",
+          footer_contact: "CONTACTO",
+          footer_terms: "Términos",
+          disclaimer: "Field Service Companion es una herramienta personal para el ministerio, pensada para publicadores individuales. Es un producto independiente: no está afiliado a los testigos de Jehová, a jw.org ni a la Watch Tower Bible and Tract Society of Pennsylvania, no está avalado por ellos y no es un producto oficial de ninguno de ellos."
+        },
+        pt: {
+          nav_brand_aria: "Página inicial do Field Service Companion",
+          nav_features: "Recursos",
+          nav_privacy: "Privacidade",
+          nav_support: "Suporte",
+          nav_get: "Baixe o app",
+          hero_eyebrow: "A porta aberta",
+          hero_title_pre: "Continue a ",
+          hero_title_em: "conversa.",
+          hero_body: "Um app útil e fácil de usar para você cumprir plenamente o seu ministério. Lembre-se das pessoas que você encontra e das conversas a continuar.",
+          badge_apple: "Baixar na App Store",
+          badge_play: "Disponível no Google Play",
+          hero_art_alt: "A porta aberta: o logotipo do Field Service Companion, uma porta em arco aberta para o interior aconchegante de uma cozinha",
+          how_eyebrow: "COMO FUNCIONA",
+          how_title: "Três passos para revisitas melhores",
+          step1_title: "Adicione um contato",
+          step1_body: "Salve alguém que você conheceu ou importe do seu celular. O nome é opcional.",
+          step2_title: "Registre a visita",
+          step2_body: "Anote o resultado e sobre o que vocês conversaram — com poucos toques.",
+          step3_title: "Veja quem visitar de novo",
+          step3_body: "Seu painel traz a próxima conversa de volta para você.",
+          f1_tag: "CONTINUE A CONVERSA",
+          f1_title: "Retome cada conversa exatamente de onde parou",
+          f1_body: "Sua tela inicial mostra a próxima pessoa a visitar — conforme o andamento com cada pessoa, quem está mais perto de você ou há mais tempo sem visita.",
+          shot_dashboard_alt: "Painel do Field Service Companion (em inglês): a saudação “Good morning” acima de “Continue the conversation”, uma lista de cartões de contato com o status, o que foi deixado com cada pessoa e uma anotação curta, e abaixo um lembrete em “Coming Up”.",
+          f2_tag: "REGISTRO DE VISITAS",
+          f2_title: "Um toque para lembrar uma visita",
+          f2_body: "Faça suas anotações em segundos — não estava em casa, revisita, estudo bíblico e mais. Anote as publicações que deixou e mude a data se registrou a visita depois.",
+          shot_visit_alt: "Tela para registrar uma visita a Maria Santos (em inglês): o resumo da última visita, a pergunta “What happened?” com as opções Return visit, Study, Not at home e Not interested (Return visit selecionada), anotações rápidas, um campo de anotações opcional e o botão “Save visit”.",
+          f3_tag: "MAPA E ROTAS",
+          f3_title: "Veja seu território e deixe a direção com outra pessoa",
+          f3_body: "Os contatos aparecem no mapa ao redor da sua localização atual. Um toque abre as rotas no seu app de mapas favorito — ou envie por mensagem o endereço da sua revisita para quem estiver dirigindo levar você até lá!",
+          shot_map_alt: "Tela do mapa (em inglês) com contatos marcados ao redor da localização atual, com cores conforme o tempo desde a última visita (“Recent”, “2–4 weeks”, “1 month+”), e um botão para centralizar o mapa na sua localização.",
+          trust_eyebrow: "PRIVACIDADE DESDE A CONCEPÇÃO",
+          trust_body: "Os dados pessoais são criptografados no seu aparelho. Não existe servidor que consiga lê-los.",
+          more_eyebrow: "TAMBÉM NO APP",
+          more_title: "Feito para o mês inteiro",
+          shot_report_alt: "Aba Relatório (em inglês): um gráfico do ano de serviço com as horas em relação a um alvo e, depois, “Prepare your report”, “Your time”, “Your categories” e “How reporting works”.",
+          card1_title: "Seu relatório do mês",
+          card1_body: "Registre seu tempo, se quiser. No fim do mês, seu relatório fica pronto para copiar e enviar.",
+          card2_title: "Seu idioma",
+          card2_body: "English, Español, Português e Français.",
+          card3_title: "Claro ou escuro",
+          card3_body: "Siga o ajuste do seu celular ou escolha um.",
+          card4_title: "FSC Plus, se você quiser",
+          card4_body: "Tudo o que está acima é gratuito. O Plus adiciona backup na nuvem, sem limite de contatos e exportação em PDF e Word. Os backups na nuvem são criptografados no seu aparelho antes do envio, então não podemos lê-los.",
+          faq_eyebrow: "PERGUNTAS",
+          faq_title: "Perguntas frequentes",
+          faq1_q: "Custa alguma coisa?",
+          faq1_a: "O app é gratuito. O FSC Plus é uma assinatura opcional que adiciona backup na nuvem, sem limite de contatos e exportação em PDF e Word.",
+          faq2_q: "Meus dados ficam seguros se eu perder o celular?",
+          faq2_a: "Seus dados são criptografados no seu aparelho. Faça um backup protegido pela sua frase de recuperação de seis palavras para poder restaurá-lo por conta própria, e guarde a frase em um lugar seguro. Com o FSC Plus, você também pode salvar esse backup na nuvem: ele é criptografado no seu aparelho antes do envio, então não podemos lê-lo.",
+          faq3_q: "Este é um app oficial?",
+          faq3_a: "Não. É uma ferramenta pessoal feita por um publicador como você — não tem afiliação com as Testemunhas de Jeová nem é endossada por elas.",
+          faq4_q: "Preciso de uma conta?",
+          faq4_a: "Não. Você pode começar sem uma, e seus registros ficam no seu aparelho. Entre com sua conta Apple ou Google quando quiser o FSC Plus ou o backup na nuvem. O app funciona off-line; o mapa é a única parte que precisa de conexão.",
+          faq5_q: "Posso trazer meus registros de outro app?",
+          faq5_a_pre: "Sim — se você usava o app My Time, o Field Service Companion pode importar seu arquivo de backup em poucos minutos, tudo no seu aparelho. Veja nosso ",
+          faq5_a_link: "guia para migrar do My Time",
+          faq5_a_post: ".",
+          cta_title_pre: "Tudo pronto para ",
+          cta_title_em: "continuar a conversa?",
+          cta_body: "Gratuito. Privado desde a concepção. Seu com poucos toques.",
+          footer_app: "APP",
+          footer_contact: "CONTATO",
+          footer_terms: "Termos",
+          disclaimer: "O Field Service Companion é uma ferramenta pessoal para o ministério, feita para publicadores individuais. É um produto independente — não tem afiliação com as Testemunhas de Jeová, o jw.org nem a Watch Tower Bible and Tract Society of Pennsylvania, não é endossado por eles e não é um produto oficial deles."
+        },
+        fr: {
+          nav_brand_aria: "Accueil Field Service Companion",
+          nav_features: "Fonctionnalités",
+          nav_privacy: "Confidentialité",
+          nav_support: "Assistance",
+          nav_get: "Obtenir l'app",
+          hero_eyebrow: "La porte ouverte",
+          hero_title_pre: "Poursuivre la ",
+          hero_title_em: "conversation.",
+          hero_body: "Une application utile et simple à utiliser pour vous aider à accomplir pleinement votre ministère. Souvenez-vous des personnes que vous rencontrez et des conversations à poursuivre.",
+          badge_apple: "Télécharger dans l'App Store",
+          badge_play: "Disponible sur Google Play",
+          hero_art_alt: "La porte ouverte : le logo de Field Service Companion, une porte en arc ouverte sur l'intérieur chaleureux d'une cuisine",
+          how_eyebrow: "COMMENT ÇA MARCHE",
+          how_title: "Trois étapes pour de meilleures nouvelles visites",
+          step1_title: "Ajouter un contact",
+          step1_body: "Enregistrez une personne rencontrée ou importez-la depuis votre téléphone. Le nom est facultatif.",
+          step2_title: "Enregistrer la visite",
+          step2_body: "Notez l'issue de la visite et le sujet de la conversation, en quelques touches.",
+          step3_title: "Savoir chez qui retourner",
+          step3_body: "Votre tableau de bord vous remet en mémoire la prochaine conversation.",
+          f1_tag: "POURSUIVRE LA CONVERSATION",
+          f1_title: "Reprenez chaque conversation là où elle s'était arrêtée",
+          f1_body: "Votre écran d'accueil vous montre la prochaine personne à revoir — selon l'évolution de vos échanges avec elle, sa proximité ou le temps écoulé depuis votre dernière visite.",
+          shot_dashboard_alt: "Tableau de bord de Field Service Companion (en anglais) : la salutation « Good morning » au-dessus de « Continue the conversation », une liste de fiches de contact indiquant le statut, ce qui a été laissé à chaque personne et une courte note, et en dessous un rappel dans « Coming Up ».",
+          f2_tag: "ENREGISTREMENT DES VISITES",
+          f2_title: "Une touche pour vous souvenir d'une visite",
+          f2_body: "Prenez vos notes en quelques secondes — personne absente, nouvelle visite, cours biblique, et plus encore. Notez les publications laissées et modifiez la date si vous enregistrez la visite plus tard.",
+          shot_visit_alt: "Écran d'enregistrement d'une visite chez Maria Santos (en anglais) : le résumé de la dernière visite, la question « What happened? » avec les choix Return visit, Study, Not at home et Not interested (Return visit sélectionné), des notes rapides, un champ de notes facultatif et le bouton « Save visit ».",
+          f3_tag: "CARTE ET ITINÉRAIRE",
+          f3_title: "Voyez votre territoire, confiez le trajet",
+          f3_body: "Vos contacts apparaissent sur la carte autour de votre position. Une touche ouvre l'itinéraire dans votre application de cartes préférée, ou envoyez par SMS l'adresse de votre nouvelle visite à la personne qui conduit pour qu'elle vous y emmène !",
+          shot_map_alt: "Écran de la carte (en anglais) avec des contacts épinglés autour de la position actuelle, colorés selon le temps écoulé depuis la dernière visite (« Recent », « 2–4 weeks », « 1 month+ »), et un bouton pour centrer la carte sur votre position.",
+          trust_eyebrow: "CONFIDENTIALITÉ DÈS LA CONCEPTION",
+          trust_body: "Les données personnelles sont chiffrées sur votre appareil. Aucun serveur ne peut les lire.",
+          more_eyebrow: "AUSSI DANS L'APPLICATION",
+          more_title: "Conçue pour tout le mois",
+          shot_report_alt: "Onglet Rapport (en anglais) : un graphique de l'année de service montrant les heures par rapport à un objectif, puis « Prepare your report », « Your time », « Your categories » et « How reporting works ».",
+          card1_title: "Votre rapport du mois",
+          card1_body: "Suivez votre temps si vous le souhaitez. À la fin du mois, votre rapport est prêt à copier et à envoyer.",
+          card2_title: "Votre langue",
+          card2_body: "English, Español, Português et Français.",
+          card3_title: "Clair ou sombre",
+          card3_body: "Suivez le réglage de votre téléphone, ou choisissez.",
+          card4_title: "FSC Plus, si vous le souhaitez",
+          card4_body: "Tout ce qui précède est gratuit. L'offre Plus ajoute la sauvegarde dans le cloud, les contacts sans limite et l'export PDF et Word. Les sauvegardes dans le cloud sont chiffrées sur votre appareil avant l'envoi : nous ne pouvons pas les lire.",
+          faq_eyebrow: "QUESTIONS",
+          faq_title: "Questions fréquentes",
+          faq1_q: "Est-ce payant ?",
+          faq1_a: "L'application est gratuite. FSC Plus est un abonnement facultatif qui ajoute la sauvegarde dans le cloud, les contacts sans limite et l'export PDF et Word.",
+          faq2_q: "Mes données sont-elles en sécurité si je perds mon téléphone ?",
+          faq2_a: "Vos données sont chiffrées sur votre appareil. Faites une sauvegarde protégée par votre phrase de récupération de six mots pour pouvoir la restaurer vous-même, et conservez la phrase en lieu sûr. Avec FSC Plus, vous pouvez aussi enregistrer cette sauvegarde dans le cloud : elle est chiffrée sur votre appareil avant l'envoi, nous ne pouvons donc pas la lire.",
+          faq3_q: "S'agit-il d'une application officielle ?",
+          faq3_a: "Non. C'est un outil personnel conçu par un proclamateur comme vous ; il n'est ni affilié aux Témoins de Jéhovah, ni approuvé par eux.",
+          faq4_q: "Ai-je besoin d'un compte ?",
+          faq4_a: "Non. Vous pouvez commencer sans compte, et vos fiches restent sur votre appareil. Connectez-vous avec Apple ou Google quand vous souhaitez FSC Plus ou la sauvegarde dans le cloud. L'application fonctionne hors ligne ; seule la carte a besoin d'une connexion.",
+          faq5_q: "Puis-je reprendre mes données d'une autre application ?",
+          faq5_a_pre: "Oui — si vous utilisiez l'application My Time, Field Service Companion peut importer votre fichier de sauvegarde en quelques minutes, entièrement sur votre appareil. Consultez notre ",
+          faq5_a_link: "guide pour passer de My Time",
+          faq5_a_post: ".",
+          cta_title_pre: "Et si vous ",
+          cta_title_em: "poursuiviez la conversation ?",
+          cta_body: "Gratuite. Confidentielle dès la conception. À vous en quelques touches.",
+          footer_app: "APPLICATION",
+          footer_contact: "CONTACT",
+          footer_terms: "Conditions",
+          disclaimer: "Field Service Companion est un outil personnel pour le ministère, destiné aux proclamateurs à titre individuel. C'est un produit indépendant : il n'est ni affilié aux Témoins de Jéhovah, à jw.org ou à la Watch Tower Bible and Tract Society of Pennsylvania, ni approuvé par eux, ni l'un de leurs produits officiels."
+        }
+      };
+      var t = T[lang];
+      if (!t) return;
+      function each(sel, fn) {
+        var els = document.querySelectorAll(sel);
+        for (var i = 0; i < els.length; i++) fn(els[i]);
+      }
+      each("[data-i18n]", function (el) {
+        var v = t[el.getAttribute("data-i18n")];
+        if (v) el.textContent = v;
+      });
+      each("[data-i18n-aria]", function (el) {
+        var v = t[el.getAttribute("data-i18n-aria")];
+        if (v) el.setAttribute("aria-label", v);
+      });
+      each("[data-i18n-alt]", function (el) {
+        var v = t[el.getAttribute("data-i18n-alt")];
+        if (v) el.setAttribute("alt", v);
+      });
+    })();
+  </script>
 
   <script>
     (function () {
