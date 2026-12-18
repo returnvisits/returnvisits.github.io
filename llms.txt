@@ -6,13 +6,15 @@ Field Service Companion is a personal ministry tool for individual publishers. I
 
 Key facts:
 
-- Free to use. No account fees.
+- Free to use. FSC Plus is an optional subscription that adds cloud backup, no contact limit, and PDF and Word export.
 - Platforms: iPhone (App Store) and Android (Google Play).
 - Core loop: add a contact (names optional; import from the phone's contacts), log a visit in a few taps (outcome, notes, literature placed, editable date), and the dashboard surfaces the next conversation to continue — ranked by momentum, nearest, or longest since last visit.
 - Map view shows contacts around the user's location, with one-tap directions handoff to Apple Maps, Google Maps, or Waze, and the ability to text a call's address to a driver.
-- Privacy: personal ministry data (contacts, visit notes, literature records, addresses) stays on the device, encrypted. The only network features are sign-in (once, with Apple or Google), the map (addresses are geocoded by the device's built-in Apple/Google mapping service), and anonymous crash/product diagnostics (on by default, can be disabled in Settings).
-- Works fully offline after first sign-in — the map is the only part that needs a connection.
-- Backup: local backup protected by a six-word recovery phrase; the user restores it themselves.
+- Privacy: personal ministry data (contacts, visit notes, literature records, addresses) stays on the device, encrypted. Optional cloud backup (Plus) is encrypted on the device before upload and can be unlocked only with the user's recovery phrase; the server cannot read it. Other network features are sign-in (optional, with Apple or Google), purchases, the map (addresses are geocoded by the device's built-in Apple/Google mapping service), and anonymous crash/product diagnostics (on by default, can be disabled in Settings).
+- Accounts are optional: start without one; sign in with Apple or Google for Plus and cloud backup. Works offline; the map is the only part that needs a connection.
+- Monthly report: optional time tracking, and a report ready to copy at the end of the month.
+- Languages: English, Spanish, Portuguese and French. Light and dark appearance.
+- Backup: a backup protected by a six-word recovery phrase, kept on the device or (with Plus) in the cloud; the user restores it themselves.
 - Switching from My Time: FSC imports a My Time backup file in a few minutes, entirely on the device — contacts, visit history with notes and dates, placements, and initial calls.
 - Publisher: Vineyard Software LLC (doing business as "Return Visits"), United States. Contact: support@returnvisits.org.
 
