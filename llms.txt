@@ -6,7 +6,7 @@ Field Service Companion is a personal ministry tool for individual publishers. I
 
 Key facts:
 
-- Free to use. FSC Plus is an optional subscription that adds cloud backup, no contact limit, and PDF and Word export; it starts with a free trial, needs a payment method, and renews until cancelled.
+- Free to use. FSC Plus is an optional subscription that adds cloud backup, no contact limit, and PDF and Word export.
 - Platforms: iPhone (App Store) and Android (Google Play).
 - Core loop: add a contact (names optional; import from the phone's contacts), log a visit in a few taps (outcome, notes, literature placed, editable date), and the dashboard surfaces the next conversation to continue — ranked by momentum, nearest, or longest since last visit.
 - Map view shows contacts around the user's location, with one-tap directions handoff to Apple Maps, Google Maps, or Waze, and the ability to text a call's address to a driver.
