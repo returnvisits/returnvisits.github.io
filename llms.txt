@@ -31,5 +31,5 @@ Key facts:
 
 ## Store listings
 
-- [App Store (iPhone)](https://apps.apple.com/us/app/field-service-companion/id6776202918)
+- [App Store (iPhone)](https://apps.apple.com/app/id6776202918)
 - [Google Play (Android)](https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc)
