@@ -22,6 +22,7 @@ Key facts:
 - [Get the app](https://returnvisits.org/get/): store links for iPhone and Android.
 - [Switching from My Time](https://returnvisits.org/import/my-time/): step-by-step guide to bringing records over from the discontinued My Time app, including how to save a My Time backup first.
 - [Support](https://returnvisits.org/support/): help articles, email support, and how to send a debug report.
+- [Terms of Service](https://returnvisits.org/terms/): the terms for using the app, including the optional Plus subscription.
 - [Privacy Policy](https://returnvisits.org/privacy/): what stays on the device, the two narrow exceptions (map geocoding, anonymous diagnostics), and user rights.
 - [Delete your account](https://returnvisits.org/delete-account/): how to remove an account and its data.
 
