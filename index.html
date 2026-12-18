@@ -279,10 +279,6 @@
       position:relative;
     }
     .phone-screen { width:100%; border-radius:35px; overflow:hidden; background:var(--n50); position:relative; }
-    .dynamic-island {
-      position:absolute; top:9px; left:50%; transform:translateX(-50%);
-      width:84px; height:24px; background:#05080c; border-radius:14px; z-index:3;
-    }
     .phone-screen img { display:block; width:100%; height:auto; }
 
     @media (max-width: 900px) {
@@ -302,6 +298,7 @@
     .more { padding: clamp(42px, 8vw, 84px) clamp(20px, 5vw, 64px); background: var(--n0); }
     .more-inner { max-width: 1040px; margin: 0 auto; }
     .more-head { text-align:center; }
+    .more-shot { display:flex; justify-content:center; margin-top:28px; }
     .more-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 24px; }
     .more-card { border:1px solid var(--s100); border-radius:12px; padding:20px 22px; }
     .more-card h3 { font-size:17px; margin:0 0 6px; }
@@ -433,8 +430,7 @@
           <div class="feature-art-bg" aria-hidden="true"></div>
           <div class="phone">
             <div class="phone-screen">
-              <div class="dynamic-island" aria-hidden="true"></div>
-              <img src="assets/screens/dashboard.jpg" alt="Field Service Companion dashboard screen: &quot;Good morning — Continue the conversation&quot; with a scrollable list of contact cards, each showing status, the last item left with them, and a short note, plus a Coming Up reminder below.">
+              <img src="assets/screens/dashboard.jpg" alt="Field Service Companion dashboard: &quot;Good morning&quot; above Continue the conversation, a list of contact cards each showing status, what was left with them and a short note, and a Coming Up reminder below.">
             </div>
           </div>
         </div>
@@ -452,8 +448,7 @@
           <div class="feature-art-bg" aria-hidden="true"></div>
           <div class="phone">
             <div class="phone-screen">
-              <div class="dynamic-island" aria-hidden="true"></div>
-              <img src="assets/screens/visit.jpg" alt="Log a visit screen for Maria Santos showing the last visit summary, an editable visit date, outcome choices (Return visit, Study, Not at home, Not interested) with Return visit selected, and a visit notes field.">
+              <img src="assets/screens/visit.jpg" alt="Log a visit screen for Maria Santos: the last visit summary, a What happened? choice (Return visit, Study, Not at home, Not interested) with Return visit selected, quick-note chips, an optional notes field, and a Save visit button.">
             </div>
           </div>
         </div>
@@ -471,8 +466,7 @@
           <div class="feature-art-bg" aria-hidden="true"></div>
           <div class="phone">
             <div class="phone-screen">
-              <div class="dynamic-island" aria-hidden="true"></div>
-              <img src="assets/screens/map.jpg" alt="Map screen centered on a metro Atlanta territory showing pinned contacts colour-coded by recency (Recent, 2–4 weeks, 1 month+), a current-location button, and the bottom tab bar.">
+              <img src="assets/screens/map.jpg" alt="Map screen with contacts pinned around the current location, coloured by how long since the last visit (Recent, 2–4 weeks, 1 month+), and a center-on-me button.">
             </div>
           </div>
         </div>
@@ -492,6 +486,13 @@
       <div class="more-head">
         <div class="eyebrow-label">ALSO IN THE APP</div>
         <h2 class="section-title" style="margin-bottom:0">Made for the whole month</h2>
+      </div>
+      <div class="more-shot">
+        <div class="phone">
+          <div class="phone-screen">
+            <img src="assets/screens/report.jpg" alt="Report tab: a service-year chart of hours against a goal, then Prepare your report, Your time, Your categories, and How reporting works." loading="lazy">
+          </div>
+        </div>
       </div>
       <div class="more-grid">
         <div class="more-card">
