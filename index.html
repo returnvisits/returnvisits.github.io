@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-itunes-app" content="app-id=6776202918">
 
   <!-- PostHog web analytics -->
   <script>
@@ -45,7 +46,7 @@
         "applicationCategory": "LifestyleApplication",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "installUrl": [
-          "https://apps.apple.com/us/app/field-service-companion/id6776202918",
+          "https://apps.apple.com/app/id6776202918",
           "https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc"
         ],
         "author": {
@@ -104,12 +105,14 @@
   </script>
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Field Service Companion — Continue the conversation">
+  <meta property="og:title" content="Return Visits – Field Service · Continue the conversation">
+  <meta property="og:site_name" content="Field Service Companion">
+  <meta property="og:locale" content="en_US">
   <meta property="og:description" content="An easy to use, helpful app so you can fully accomplish your ministry. Remember the people you meet and the conversations to continue.">
   <meta property="og:image" content="https://returnvisits.org/og-image.png">
   <meta property="og:url" content="https://returnvisits.org/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Field Service Companion — Continue the conversation">
+  <meta name="twitter:title" content="Return Visits – Field Service · Continue the conversation">
   <meta name="twitter:description" content="An easy to use, helpful app so you can fully accomplish your ministry. Remember the people you meet and the conversations to continue.">
   <meta name="twitter:image" content="https://returnvisits.org/og-image.png">
 
@@ -267,6 +270,10 @@
     }
     .feature-row.flip .feature-art-bg { background: var(--s50); }
 
+    /* Phones see only their own store's badge (FSC#2669). */
+    body[data-platform="ios"] .play-badge,
+    body[data-platform="android"] .apple-badge { display:none; }
+
     /* phone frame */
     .phone {
       width: 236px; background:#0c0f14; border-radius:46px; padding:11px;
@@ -367,7 +374,7 @@
 
         <div class="get-app">
           <div class="store-row">
-            <a class="apple-badge" href="https://apps.apple.com/us/app/field-service-companion/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store">
+            <a class="apple-badge" href="https://apps.apple.com/app/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store">
               <img src="assets/badges/app-store-badge.svg" alt="Download on the App Store" width="168" height="56">
             </a>
             <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc&amp;referrer=utm_source%3Dreturnvisits.org%26utm_medium%3Dweb%26utm_campaign%3Drtv-fp" target="_blank" rel="noopener" aria-label="Get it on Google Play">
@@ -548,7 +555,7 @@
     <p>Free to use. Private by design. Yours in a couple of taps.</p>
     <div class="get-app centered">
       <div class="store-row">
-        <a class="apple-badge" href="https://apps.apple.com/us/app/field-service-companion/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store">
+        <a class="apple-badge" href="https://apps.apple.com/app/id6776202918?pt=128976466&ct=rtv-fp&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store">
           <img src="assets/badges/app-store-badge.svg" alt="Download on the App Store" width="168" height="56">
         </a>
         <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.vineyardsoftware.fsc&amp;referrer=utm_source%3Dreturnvisits.org%26utm_medium%3Dweb%26utm_campaign%3Drtv-fp" target="_blank" rel="noopener" aria-label="Get it on Google Play">
@@ -589,5 +596,14 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      document.body.setAttribute("data-platform", isAndroid ? "android" : (isIOS ? "ios" : "desktop"));
+    })();
+  </script>
 </body>
 </html>
